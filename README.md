@@ -1,1 +1,1 @@
-# This is an identity detection lab.
+# Identity Detection Lab
