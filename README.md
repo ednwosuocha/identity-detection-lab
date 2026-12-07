@@ -12,3 +12,5 @@ This project is a hands-on Identity Attack & Detection Lab built in a virtual Ac
 | Kali Linux | 3 | 2 | 120 |
 | Splunk | 8 | 4 | 120 |
 
+## My Thought Process
+- **SIEM Selection (Splunk):** Selected Splunk Enterprise over open-source alternatives to gain hands-on experience with an industry-standard platform widely deployed in enterprise SOC environments.
