@@ -1,16 +1,27 @@
 # Identity Attack & Detection Lab
 
 ## Overview
-This project is a hands-on Identity Attack & Detection Lab built in a virtual Active Directory environment to combine both Identity and Access Management (IAM) and Security Operations Center (SOC) workflows. I set out to automate user lifecycle management and access reviews, then safely simulate identity-based attacks (password spraying and Kerberoasting) to build SIEM detection rules and write incident reports.
+This project is a work in progress hands-on Identity Attack & Detection Lab in a virtual Active Directory environment to combine both Identity and Access Management (IAM) and Security Operations Center (SOC) workflows. I plan to safely simulate identity-based attacks (password spraying and Kerberoasting) to build SIEM detection rules and write incident reports.
 
-## Lab Setup & Topology
+## Lab Setup & Network Design
 
-| VM | RAM (GB) | CPU Cores | Disk (GB) |
-| --- | --- | --- | --- |
-| Windows Server 2022 | 4 | 2 | 120 |
-| Windows 11 | 5 | 2 | 120 |
-| Kali Linux | 3 | 2 | 120 |
-| Splunk | 8 | 4 | 120 |
+| VM | Role | IP Address | RAM (GB) | CPU Cores | Disk (GB) |
+|---|---|---|---|---|---|
+| Windows Server 2022 | Domain controller | 192.168.100.3 | 4 | 2 | 120 |
+| Windows 11 | Domain client | 192.168.100.141 | 5 | 2 | 120 |
+| Kali Linux | Attacker | 192.168.100.235 | 3 | 2 | 120 |
+| Splunk | SIEM | 192.168.100.67 | 8* | 4* | 120 |
+
+*The numbers for Splunk are estimates since Splunk doesn't publish a lab minimum. 
+
+**Network Design:**
+- Network range: 192.168.100.0/24, subnet mask 255.255.255.0
+- The four VMs will run on an isolated VirtualBox Internal Network so when I use Kali for attack traffic, it won't affect my home network.
+- To allow my VMs to reach the internet, I will use a NAT adapter and will turn off when I don't need it.
+- Addresses are set statically because Internal Network has no DHCP, and the domain controller provides DNS for the domain.
 
 ## My Thought Process
-- **SIEM Selection (Splunk):** Selected Splunk Enterprise over open-source alternatives to gain hands-on experience with an industry-standard platform widely deployed in enterprise SOC environments.
+**Splunk:**
+- Selected Splunk over open-source alternatives to gain hands-on experience with an industry-standard platform widely deployed in enterprise SOC environments.
+- I chose to use the 60-day Enterprise Trial instead of Splunk Free because Splunk Free doesn't allow me to use the alerting feature.
+- I plan on installing the trial last to make sure I have enough time to do everything. 
