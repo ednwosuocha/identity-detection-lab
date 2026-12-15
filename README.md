@@ -31,11 +31,18 @@ This project is a work in progress hands-on Identity Attack & Detection Lab in a
 - To decide the size of my 4 VMs, i found the standard requirements of 3 of them, (Windows Server, Windows 11, Kali) and for Splunk, I am using an estimate.
 
 ## Build Steps
-In Progress
+**Step 1: Domain Controller**
+- Created the DC01 VM in VirtualBox (Server 2022, Desktop Experience)
+- Set adapter 1 to NAT and adapter 2 to Internal Network `labdnet`
+- Renamed the server to DC01 and set the static IP 192.168.100.3 on the internal adapter
+- Installed the AD DS role and promoted DC01 to a domain controller in a new forest,`lab.local`
+- Took a snapshot (clean AD promoted) as a rollback point
 
 ## Attacks and Detections
 Planned
 
 ## Problems and Fixes
+- **Problem 01:** VirtualBox's New VM wizard did nothing when I clicked Finish.
+  - **Fix 01:** Closed VirtualBox and reopened it with Run as administrator, then recreated the VM.
 
 ## What I Learned
