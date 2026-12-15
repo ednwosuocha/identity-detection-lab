@@ -33,7 +33,7 @@ This project is a work in progress hands-on Identity Attack & Detection Lab in a
 ## Build Steps
 **Step 1: Domain Controller**
 - Created the DC01 VM in VirtualBox (Server 2022, Desktop Experience)
-- Set adapter 1 to NAT and adapter 2 to Internal Network `labdnet`
+- Set adapter 1 to NAT and adapter 2 to Internal Network `labnet`
 - Renamed the server to DC01 and set the static IP 192.168.100.3 on the internal adapter
 - Installed the AD DS role and promoted DC01 to a domain controller in a new forest,`lab.local`
 - Took a snapshot (clean AD promoted) as a rollback point
